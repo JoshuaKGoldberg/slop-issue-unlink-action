@@ -66,6 +66,9 @@ anti-slop doesn't add a label by default, so set its `failure-add-pr-labels` to 
       my custom slop label
 ```
 
+GitHub [blocks `pull_request_target` by default in public repositories](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target#default-policy-for-pull_request_target).
+To run this action in one, add an [Actions policy](https://docs.github.com/en/actions/how-tos/administer/control-workflow-execution) that allows all the events its workflow file uses, including `pull_request_target`.
+
 The `pull_request_target` workflow above runs with write permissions on pull requests from forks, so consider pinning the action to a full commit SHA rather than a tag.
 The action never checks out or runs code from the pull request.
 
